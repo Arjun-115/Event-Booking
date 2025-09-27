@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Booking Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="animated-bg"></div>
+    <div id="stars-bg"></div>
+    <div class="container">
+        <img src="https://www.vectorstock.com/royalty-free-vectors/ticket-background-vectors" alt="Event" class="event-photo">
+        <h1>Book Your Event</h1>
+        <form id="booking-form">
+            <label>
+                Name:
+                <input type="text" id="name" required>
+            </label>
+            <label>
+                Contact Number:
+                <input type="tel" id="contact" pattern="[0-9]{10}" maxlength="10" required placeholder="Enter 10-digit number">
+            </label>
+            <label>
+                Select Event:
+                <select id="event">
+                    <option value="Music Concert">Music Concert</option>
+                    <option value="Art Exhibition">Art Exhibition</option>
+                    <option value="Tech Meetup">Tech Meetup</option>
+                    <option value="Food Festival">Food Festival</option>
+                    <option value="Comedy Night">Comedy Night</option>
+                    <option value="Startup Pitch">Startup Pitch</option>
+                    <option value="Sports Tournament">Sports Tournament</option>
+                    <option value="Dance Show">Dance Show</option>
+                </select>
+            </label>
+            <label>
+                Number of Tickets:
+                <input type="number" id="tickets" min="1" max="10" required>
+            </label>
+            <button type="submit">Book Now</button>
+        </form>
+        <div id="confirmation"></div>
+        <button id="download-receipt" style="display:none;">Download Receipt</button>
+        <button id="share-ticket" style="display:none;">Share Ticket</button>
+        <div class="extras">
+            <div class="offers-section">
+                <h2>Special Offers</h2>
+                <ul>
+                    <li>🎉 10% off for bookings of 5+ tickets!</li>
+                    <li>🎁 Free event T-shirt for first 20 bookings!</li>
+                    <li>🏆 Win VIP passes in lucky draw!</li>
+                </ul>
+            </div>
+            <div class="qr-section">
+                <h2>Scan for More Events & Offers</h2>
+                <img id="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://your-event-site.com" alt="QR Code">
+            </div>
+        </div>
+        <h2>Bookings</h2>
+        <ul id="booking-list"></ul>
+    </div>
+    <script src="main.js"></script>
+    <script>
+    // Generate animated stars/twinkles
+    const starsBg = document.getElementById('stars-bg');
+    for (let i = 0; i < 40; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + 'vw';
+        star.style.animationDelay = (Math.random() * 6) + 's';
+        star.style.fontSize = (Math.random() * 12 + 8) + 'px';
+        starsBg.appendChild(star);
+    }
+    </script>
+</body>
+</html>

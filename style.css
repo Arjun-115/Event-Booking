@@ -1,0 +1,198 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.animated-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(270deg, #89f7fe, #66a6ff, #f7971e, #ffd200, #43cea2, #185a9d, #ff9966, #ff5e62, #56ccf2, #2f80ed);
+    background-size: 1800% 1800%;
+    animation: gradientMove 18s ease-in-out infinite;
+}
+
+@keyframes gradientMove {
+    0% {background-position: 0% 50%;}
+    25% {background-position: 50% 100%;}
+    50% {background-position: 100% 50%;}
+    75% {background-position: 50% 0%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
+    background: #fff;
+    padding: 40px 48px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(102,166,255,0.18);
+    min-width: 400px;
+    max-width: 600px;
+    position: relative;
+    z-index: 1;
+}
+
+h1, h2 {
+    color: #185a9d;
+    margin-bottom: 24px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(102,166,255,0.10);
+}
+
+label {
+    font-weight: bold;
+    color: #333;
+}
+
+input, select, button {
+    margin-top: 6px;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #66a6ff;
+    font-size: 1em;
+}
+
+button {
+    background: linear-gradient(90deg, #66a6ff 0%, #89f7fe 100%);
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    margin-top: 12px;
+    font-size: 1.1em;
+    box-shadow: 0 2px 8px rgba(102,166,255,0.12);
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #89f7fe 0%, #66a6ff 100%);
+    transform: scale(1.05);
+}
+
+#confirmation {
+    color: #43cea2;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+#booking-list {
+    list-style: none;
+    padding: 0;
+    font-size: 1.1em;
+}
+
+.extras {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+    margin: 32px 0 0 0;
+}
+
+.offers-section {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(252,182,159,0.12);
+    padding: 18px 24px;
+    flex: 1;
+}
+
+.offers-section h2 {
+    color: #d35400;
+    margin-bottom: 12px;
+    font-size: 1.2em;
+}
+
+.offers-section ul {
+    padding-left: 18px;
+    margin: 0;
+    font-size: 1.05em;
+}
+
+.qr-section {
+    background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(43,206,162,0.12);
+    padding: 18px 24px;
+    flex: 1;
+    text-align: center;
+}
+
+.qr-section h2 {
+    color: #fff;
+    margin-bottom: 12px;
+    font-size: 1.2em;
+}
+
+#qr-img {
+    margin-top: 8px;
+    width: 150px;
+    height: 150px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(24,90,157,0.18);
+    border: 2px solid #fff;
+    background: #fff;
+}
+
+.event-photo {
+    width: 100%;
+    max-width: 520px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 24px rgba(102,166,255,0.18);
+    display: block;
+    object-fit: cover;
+}
+
+.ticket-photo {
+    width: 180px;
+    display: block;
+    margin: 0 auto 18px auto;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(102,166,255,0.12);
+    background: #fff;
+    padding: 8px;
+}
+
+#stars-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    top: -20px;
+    color: #fff;
+    opacity: 0.85;
+    animation: fallStar 6s linear infinite;
+    text-shadow: 0 0 8px #fff, 0 0 16px #89f7fe;
+}
+
+.star::before {
+    content: '✦';
+}
+
+@keyframes fallStar {
+    0% { opacity: 0.7; transform: translateY(0) scale(1);}
+    80% { opacity: 1; }
+    100% { opacity: 0.2; transform: translateY(100vh) scale(0.7);}
+}
